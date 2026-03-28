@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description"
+    content="Phần mềm phân tích dữ liệu học tập và dự đoán cảnh báo học vụ">
+  <meta name="keywords"
+    content="Dự đoán cảnh báo học vụ">
+  <meta name="robots" content="INDEX,FOLLOW">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>Education - GVVP</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-icon.png" sizes="16x16">
+  <!-- remix icon font css  -->
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <!-- BootStrap css -->
+  <link rel="stylesheet" href="../assets/css/lib/bootstrap.min.css">
+  <!-- Apex Chart css -->
+  <link rel="stylesheet" href="../assets/css/lib/apexcharts.css">
+  <!-- Data Table css -->
+  <link rel="stylesheet" href="../assets/css/lib/dataTables.min.css">
+  <!-- main css -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+<main >
+<div class="dashboard-main">
+    <div class="dashboard-main-body">
+      <div id="sidebar"></div>
+        <div class="breadcrumb d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+  <div class="">
+     <h6 class="fw-semibold mb-0">Tra cứu sinh viên </h6>
+      <a href="index.html" class="text-secondary-light hover-text-primary hover-underline">Trang chủ </a>
+     <a href="javascript:void(0)" class="text-secondary-light hover-text-primary hover-underline d-none"> /
+        Trang chủ</a>
+      <span class="text-secondary-light">/ Tra cứu theo sinh viên</span>
+  </div>
+</div>
+
+        <div class="mt-24">
+             <!-- Dashboard widgets start -->
+              
+                <!-- Dashboard widgets end -->
+            <div class="row gy-4">
+  <div class="col-12">
+                    <div class="card radius-12 border-0 h-100">
+                        <div class="card-body p-24 d-flex gap-16 flex-sm-nowrap flex-wrap">
+                            <div
+                                class="radius-8 overflow-hidden position-relative z-1 py-32 px-20 text-center d-flex justify-content-center align-items-center flex-grow-1">
+                                <img src="../assets/images/bg/edit-profile-bg.png" alt="BG Image"
+                                    class="position-absolute start-0 top-0 w-100 h-100 z-n1">
+                                <div class="">
+                                    <span class="mb-12">
+                                        <img src="../assets/images/avatar/avata_user.png" alt="BG Image"
+                                            class="rounded-circle object-fit-cover">
+                                    </span>
+                                    <h6 class="text-white">Nguyễn Văn A</h6>
+                                    <span class="text-white text-lg d-block">Lớp: 23GHYU</span>
+                                    <span class="text-white text-lg d-block">Ngành: Kế toán</span>
+                                    
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column gap-20 flex-grow-1 justify-content-between">
+                                <div
+                                    class="radius-8 py-24 px-24 text-start d-flex align-items-center gap-12 bg-purple-100">
+                                    <span
+                                        class="w-48-px h-48-px d-inline-flex justify-content-center align-items-center rounded-circle border border-purple-300 bg-purple-200">
+                                        <img src="../assets/images/icons/teacher-widget-icon1.png" alt="User Icon">
+                                    </span>
+                                    <div class="">
+                                        <span class="text-secondary-light fw-medium d-block">Điểm TBCTL năm học</span>
+                                        <h5 class="text-primary-light">3.2</h5>
+                                    </div>
+                                </div>
+                                <div
+                                    class="radius-8 py-24 px-24 text-start d-flex align-items-center gap-12 bg-success-100">
+                                    <span
+                                        class="w-48-px h-48-px d-inline-flex justify-content-center align-items-center rounded-circle border border-success-300 bg-success-200">
+                                        <img src="../assets/images/icons/teacher-widget-icon2.png" alt="User Icon">
+                                    </span>
+                                    <div class="">
+                                        <span class="text-secondary-light fw-medium d-block">Trạng thái</span>
+                                        <h5 class="text-primary-light">Đang học</h5>
+                                    </div>
+                                </div>
+                                <div
+                                    class="radius-8 py-24 px-24 text-start d-flex align-items-center gap-12 bg-primary-100">
+                                    <span
+                                        class="w-48-px h-48-px d-inline-flex justify-content-center align-items-center rounded-circle border border-primary-300 bg-primary-200">
+                                        <img src="../assets/images/icons/teacher-widget-icon3.png" alt="User Icon">
+                                    </span>
+                                    <div class="">
+                                        <span class="text-secondary-light fw-medium d-block">Tỷ lệ bị cảnh báo</span>
+                                        <h5 class="text-primary-light">0%</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+
+                <!-- User activity Start -->
+                <div class="col-12 col-lg-6">
+                    <div class="card radius-12 border-0 h-100">
+                        <div
+                            class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                            <h6 class="mb-2 fw-bold text-lg">Tỷ lệ theo năm học</h6>
+                            <select class="form-select bg-base form-select-sm w-auto radius-8">
+                                <option>Năm nhất</option>
+                                <option>Năm hai</option>
+                                <option>Năm Ba</option>
+                                <option>Năm Tư</option>
+                            </select>
+                        </div>
+                        <div class="card-body py-24">
+                            <div class=" gap-20">
+                                <div class="text-center">
+                                    <div id="userOverviewDonutChart" class="apexcharts-tooltip-z-none"></div>
+                                </div>
+                                <div class="d-flex gap-12 justify-content-around mt-24">
+                                    <div class="d-flex align-items-start gap-8">
+                                        <span class="w-6-px h-16-px bg-success-500 rounded-pill position-relative mt-8">
+                                        </span>
+                                        <div class="">
+                                            <h6 class="mb-0">200</h6>
+                                            <p class="text-secondary-light text-sm mb-0">Năm nhất</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start gap-8">
+                                        <span class="w-6-px h-16-px bg-info rounded-pill position-relative mt-8">
+                                        </span>
+                                        <div class="">
+                                            <h6 class="mb-0">300</h6>
+                                            <p class="text-secondary-light text-sm mb-0">Năm hai</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start gap-8">
+                                        <span
+                                            class="w-6-px h-16-px bg-purple rounded-pill position-relative mt-8"></span>
+                                        <div class="">
+                                            <h6 class="mb-0">172</h6>
+                                            <p class="text-secondary-light text-sm mb-0">Năm ba</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start gap-8">
+                                        <span
+                                            class="w-6-px h-16-px bg-warning rounded-pill position-relative mt-8"></span>
+                                        <div class="">
+                                            <h6 class="mb-0">500</h6>
+                                            <p class="text-secondary-light text-sm mb-0">Năm tư</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- User activity End -->
+
+                <!-- Leave Status start -->
+                <div class="col-12 col-lg-6">
+                    <div class="card radius-12 border-0 h-100">
+                        <div
+                            class="d-flex align-items-center flex-wrap gap-2 justify-content-between py-12 px-20 border-bottom border-neutral-200">
+                            <h6 class="mb-2 fw-bold text-lg">Thống kê theo học kỳ</h6>
+                        </div>
+                        <div class="card-body pe-0 py-8">
+                            <div class="d-flex flex-column max-h-390-px overflow-y-auto scroll-sm pe-20">
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:
+                                                3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">Completed</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-warning-100 text-warning-600 px-24 py-4 radius-4 fw-medium text-sm">Inprogress</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-warning-100 text-warning-600 px-24 py-4 radius-4 fw-medium text-sm">Inprogress</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-warning-100 text-warning-600 px-24 py-4 radius-4 fw-medium text-sm">Inprogress</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-warning-100 text-warning-600 px-24 py-4 radius-4 fw-medium text-sm">Inprogress</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5/span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">Completed</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="d-flex align-items-center justify-content-between gap-3 py-10 border-bottom">
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-lg mb-4 fw-medium">HK1_2018-2022</h6>
+                                        <div class="d-flex align-items-center gap-8">
+                                            <span class="d-flex">
+                                                <i class="ri-graduation-cap-line"></i>
+                                            </span>
+                                            <span class="text-sm text-secondary-light fw-medium">TBCTL:3.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <span
+                                            class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Leave Status End -->
+        </div>
+        </div>
+    </div>
+ <div id="footer"></div>
+ <div id="scripts"></div>
+<script src="../assets/js/layout.js"></script>
+  </div>
+  <!-- Apex Chart js -->
+  <script src="../assets/js/lib/apexcharts.min.js"></script>
+
+  
+<script>
+
+    // ================================ Users Overview Donut chart Start ================================ 
+    var options = {
+        series: [200, 200, 200, 200],
+        colors: ['#487FFF', '#9935FE', '#FF9F29', "#45B369"],
+        labels: ['Năm nhất', 'Năm 2', 'Năm 3', 'Năm 4'],
+        legend: {
+            show: false
+        },
+        chart: {
+            type: 'donut',
+            height: 270,
+            sparkline: {
+                enabled: true // Remove whitespace
+            },
+            margin: {
+                top: 0,
+                right: 0,
+                bottom: 0,
+                left: 0
+            },
+            padding: {
+                top: 0,
+                right: 0,
+                bottom: 0,
+                left: 0
+            }
+        },
+        stroke: {
+            width: 0,
+        },
+        dataLabels: {
+            enabled: false
+        },
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 300
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }],
+    };
+
+setTimeout(() => {
+  var chart = new ApexCharts(document.querySelector("#userOverviewDonutChart"), options);
+  chart.render();
+}, 300);
+    // ================================ Users Overview Donut chart End ================================ 
+
+
+
+</script>
+
+</body>
+
+
+<!-- Mirrored from wowtheme7.com/tf/edudash/demo/index-2.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 04 Mar 2026 14:26:58 GMT -->
+</html>

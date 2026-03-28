@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description"
+    content="Phần mềm phân tích dữ liệu học tập và dự đoán cảnh báo học vụ">
+  <meta name="keywords"
+    content="Dự đoán cảnh báo học vụ">
+  <meta name="robots" content="INDEX,FOLLOW">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Title -->
+  <title>Education - GVVP</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-icon.png" sizes="16x16">
+  <!-- remix icon font css  -->
+  <link rel="stylesheet" href="../assets/css/remixicon.css">
+  <!-- BootStrap css -->
+  <link rel="stylesheet" href="../assets/css/lib/bootstrap.min.css">
+  <!-- Apex Chart css -->
+  <link rel="stylesheet" href="../assets/css/lib/apexcharts.css">
+  <!-- Data Table css -->
+  <link rel="stylesheet" href="../assets/css/lib/dataTables.min.css">
+  <!-- main css -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<main >
+<div class="dashboard-main">
+    <div class="dashboard-main-body">
+         <div id="sidebar"></div>
+        <div class="breadcrumb d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+  <div class="">
+    <h1 class="fw-semibold mb-4 h6 text-primary-light">Tra cứu dự đoán cảnh báo học vụ</h1>
+    <div class="">
+      <a href="index.html" class="text-secondary-light hover-text-primary hover-underline">Trang chủ </a>
+      <a href="javascript:void(0)" class="text-secondary-light hover-text-primary hover-underline d-none"> /
+        Trang chủ</a>
+      <span class="text-secondary-light">/ Tra cứu theo danh sách</span>
+    </div>
+  </div>
+
+</div>
+
+        <div class="mt-24">
+            <div class="card h-100">
+                <div class="card-body p-0 dataTable-wrapper">
+
+                    <div
+                        class="d-flex align-items-center justify-content-between flex-wrap gap-16 px-20 py-12 border-bottom border-neutral-200">
+                        <div class="d-flex flex-wrap align-items-center gap-16">
+                            <div class="dropdown">
+                                <button type="button"
+                                    class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20 "
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                        <i class="ri-file-upload-line text-md line-height-1"></i>
+                                        Tải xuống
+                                    </span>
+                                    <span class="">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </span>
+                                </button>
+                                <ul class="dropdown-menu p-12 border bg-base shadow">
+                                    <li>
+                                        <button type="button"
+                                            class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                            data-bs-toggle="modal" data-bs-target="#exampleModalView">
+                                            <i class="ri-file-3-line"></i>
+                                            PDF
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button"
+                                            class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10"
+                                            data-bs-toggle="modal" data-bs-target="#exampleModalEdit">
+                                            <i class="ri-file-excel-line"></i>
+                                            Excel
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <form class="navbar-search dt-search m-0">
+                                <input type="text" class="dt-input bg-transparent radius-4" aria-controls="dataTable"
+                                    name="search" placeholder="Tìm kiếm...">
+                                <iconify-icon icon="ion:search-outline" class="icon"></iconify-icon>
+                            </form>
+                            <div class="dropdown">
+                                <button type="button"
+                                    class="px-12 py-5-px border border-neutral-300 radius-8 d-flex align-items-center gap-20"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="d-flex align-items-center gap-1 text-secondary-light text-sm">
+                                        Lọc
+                                    </span>
+                                    <span class="">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </span>
+                                </button>
+                                <div class="dropdown-menu border bg-base shadow dropdown-menu-lg p-0">
+                                    <div
+                                        class="d-flex align-items-center justify-content-between border-bottom py-8 px-16">
+                                        <span class="fw-semibold text-lg text-primary-light">Lọc theo</span>
+                                        <button type="button">
+                                            <i class="ri-close-large-line"></i>
+                                        </button>
+                                    </div>
+
+                                    <form action="#" class="p-16 d-grid grid-cols-2 gap-16 data-table-page">
+                                        <div class="">
+                                            <label for="class"
+                                                class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Khoa</label>
+                                            <select id="class" class="form-control form-select">
+                                                <option value="Select" disabled>Khoa</option>
+                                                <option value="Primary">CNTT</option>
+                                                <option value="SSC">Kinh tế</option>
+                                                <option value="HSC">Công nghệ</option>
+                                                <option value="Hons">Ngôn ngữ</option>
+                                            </select>
+                                        </div>
+                                        <div class="">
+                                            <label for="section"
+                                                class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Ngành</label>
+                                            <select id="section" class="form-control form-select">
+                                                <option value="Select">Kế Toán</option>
+                                                <option value="Arts">Điều dưỡng</option>
+                                                <option value="Science">Ngôn ngữ Anh</option>
+                                                <option value="Commerce">Quản trị kinh doanh</option>
+                                            </select>
+                                        </div>
+                                        <div class="">
+                                            <label for="gender"
+                                                class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Khóa</label>
+                                            <select id="gender" class="form-control form-select">
+                                                <option value="Select">K15_2018-2024</option>
+                                                <option value="Male">K14_2019-2025</option>
+                                                <option value="Female">K13_2020-2026</option>
+                                            </select>
+                                        </div>
+                                        <div class="">
+                                            <label for="status"
+                                                class="text-sm fw-semibold text-primary-light d-inline-block mb-8">Tình trạng</label>
+                                            <select id="status" class="form-control form-select">
+                                                <option value="Select">Thôi học</option>
+                                                <option value="Active">Cảnh báo</option>
+                                                <option value="Inactive">Dự Đoán bị cảnh báo</option>
+                                            </select>
+                                        </div>
+                                        <div class="">
+                                            <button type="reset"
+                                                class="btn btn-danger-200 text-danger-600 w-100">Làm mới</button>
+                                        </div>
+                                        <div class="">
+                                            <button type="submit" class="btn btn-primary-600 w-100">Áp dụng</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-8 text-secondary-light">
+                            <span class="">
+                                Số dòng/trang:
+                            </span>
+                            <div class="dt-length">
+                                <select name="dataTable_length" aria-controls="dataTable"
+                                    class="dt-input form-control form-select">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-0">
+                        <table class="table bordered-table mb-0 data-table" id="dataTable" data-page-length='10'>
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                STT
+                                            </label>
+                                        </div>
+                                    </th>
+                                    <th scope="col">MSSV</th>
+                                    <th scope="col">Họ đệm</th>
+                                    <th scope="col">Tên</th>
+                                    <th scope="col">Giới tính</th>
+                                    <th scope="col">Tên lớp</th>
+                                    <th scope="col">Khoa</th>
+                                    <th scope="col">Ngành</th>
+                                    <th scope="col">Tình trạng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+                               <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+                               <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                             <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                 <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                    <td> <span
+                                            class="bg-danger-100 text-danger-600 px-24 py-4 radius-4 fw-medium text-sm">Inactive</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="form-check style-check d-flex align-items-center">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">
+                                                01
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><span class="text-primary-600">AD52365</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            
+                                            <div class="">
+                                                <h6 class="text-md mb-0 fw-medium flex-grow-1">Nguyễn Văn</h6>
+                                                <span class="">TBCTL: <span class="fw-semibold">2.2</span> </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                                     <td>A</td>
+                                    <td>Nam</td>
+                                    <td>23GHYU</td>
+                                    <td>Kinh tế</td>
+                                    <td>Kế toán</td>
+                                     <td><span
+                                            class="bg-success-100 text-success-600 px-24 py-4 radius-4 fw-medium text-sm">Active</span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <div id="footer"></div>
+
+</div>
+<!-- jQuery library js -->
+  <script src="../assets/js/lib/jquery-3.7.1.min.js"></script>
+  <!-- Data Table js -->
+  <script src="../assets/js/lib/dataTables.min.js"></script>
+  
+ <div id="scripts"></div>
+ <script src="../assets/js/layout.js"></script>
+<script>
+    let table = new DataTable('#dataTable');
+
+    // ✅ Data Table start
+    $('.data-table').each(function () {
+        const $table = $(this);
+        if ($.fn.DataTable.isDataTable(this)) {
+    $(this).DataTable().destroy();
+}
+
+$(this).removeAttr('style');
+
+new DataTable(this, {
+    autoWidth: false,
+    stateSave: false
+});
+
+        // Handle search input (inside same wrapper)
+        $table.closest('.dataTable-wrapper').find('.dt-search .dt-input').on('keyup', function () {
+            tableInstance.search(this.value).draw();
+        });
+
+        // Handle page length change (inside same wrapper)
+        $table.closest('.dataTable-wrapper').find('.dt-length .dt-input').on('change', function () {
+            const value = $(this).val();
+            tableInstance.page.len(value).draw();
+        });
+    });
+    // ✅ Data Table end
+</script>
+
+</body>
+
+
