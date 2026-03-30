@@ -1235,12 +1235,12 @@
 					</li>
 					<li><a class="has-arrow " href="javascript:void(0);" aria-expanded="false">
 							<i class="material-symbols-outlined">person</i>
-							<span class="nav-text">Giảng viên</span>
+							<span class="nav-text">Người dùng</span>
 						</a>
 						<ul aria-expanded="false">
-							<li><a href="teacher.html">Giảng viên</a></li>
-							<li><a href="teacher-detail.html">Thông tin giảng viên</a></li>
-							<li><a href="add-teacher.html">Thêm giảng viên mới</a></li>
+							<li><a href="user.html">Người dùng</a></li>
+							<li><a href="user-detail.html">Thông tin người dùng</a></li>
+							<li><a href="add-teacher.html">Thêm người dùng mới</a></li>
 
 						</ul>
 
@@ -1625,7 +1625,7 @@
 
 		<div class="footer out-footer style-2">
 			<div class="copyright">
-				<p>Copyright © | 2026 Develop By GPVV</p>
+				<p>Copyright © | 2026 Được phát triển bởi Nhóm GVVP - Trường Đại học công nghệ Đồng Nai</p>
 			</div>
 		</div>
 
@@ -1649,50 +1649,6 @@
 	<!--**********************************
 		Modal
 	***********************************-->
-
-
-	<!-- Modal -->
-	<!-- <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-			  <div class="modal-dialog modal-dialog-center">
-				<div class="modal-content">
-				  <div class="modal-header">
-					<h1 class="modal-title fs-5" id="exampleModalLabel">New Student Deatils</h1>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				  </div>
-				  <div class="modal-body">
-					<div class="row">
-						<div class="col-xl-6">
-							<div class="mb-3">
-							  <label for="exampleFormControlInput1" class="form-label">First Name</label>
-							  <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="Yatin">
-							</div>
-							<div class="mb-3">
-							  <label for="exampleFormControlInput3" class="form-label">Current Class</label>
-							  <input type="text" class="form-control" id="exampleFormControlInput3" placeholder="VII A">
-							</div>
-						</div>
-						<div class="col-xl-6">
-							<div class="mb-3">
-							  <label for="exampleFormControlInput2" class="form-label">Last Name</label>
-							  <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="xarma">
-							</div>
-							 <label  class="form-label d-block">Gender</label>
-							 <select class="default-select" aria-label="Default select example">
-							  <option selected>Select</option>
-							  <option value="1">Male</option>
-							  <option value="2">Female</option>
-							  <option value="3">Other</option>
-							</select>
-						</div>
-					</div>
-				  </div>
-				  <div class="modal-footer">
-					<button type="button" class="btn btn-danger light" data-bs-dismiss="modal">Close</button>
-					<button type="button" class="btn btn-primary">Save changes</button>
-				  </div>
-				</div>
-			  </div>
-			</div> -->
 	<div class="modal fade" id="exampleModal" tabindex="-1">
 		<div class="modal-dialog">
 			<div class="modal-content">
@@ -1764,51 +1720,29 @@
 
 
 		function displayStudents(data) {
-			const tbody = document.getElementById("studentTable");
-			tbody.innerHTML = ""; // xoá dữ liệu cũ
+    const tbody = document.getElementById("studentTable");
+    tbody.innerHTML = "";
 
-			data.forEach((row, index) => {
-				const tr = `
+    data.forEach((row, index) => {
+        const tr = `
         <tr>
+            <td><input type="checkbox" class="form-check-input"></td>
+            <td>${index + 1}</td>
+            <td><span class="text-primary font-w600">${row["Mã số sinh viên"] || ""}</span></td>
+            <td>${row["Họ đệm"] || ""}</td>
+            <td>${row["Tên"] || ""}</td>
+            <td>${row["Giới tính"] || ""}</td>
+            <td>${row["Lớp"] || ""}</td>
+            <td>${row["Khoa"] || ""}</td>
+            <td>${row["Ngành"] || ""}</td>
             <td>
-                <input type="checkbox" class="form-check-input">
+                <span class="badge bg-success">${row["Tình trạng"] || ""}</span>
             </td>
-
-            <td>
-                <div class="trans-list">
-                    <img src="images/avatar/default.png" class="avatar me-3">
-                    <h4>${row["Họ tên"] || ""}</h4>
-                </div>
-            </td>
-
-            <td>
-                <span class="text-primary font-w600">${row["Mã sinh viên"] || ""}</span>
-            </td>
-
-            <td>
-                <div class="date">${row["Ngày sinh"] || ""}</div>
-            </td>
-
-            <td>
-                <h6 class="mb-0">${row["Quê quán"] || ""}</h6>
-            </td>
-
-            <td>
-                <div>${row["Liên lạc"] || ""}</div>
-            </td>
-
-            <td>
-                <div class="badge bg-primary">
-                    ${row["Lớp"] || ""}
-                </div>
-            </td>
-
             <td></td>
-        </tr>
-        `;
-				tbody.innerHTML += tr;
-			});
-		}
+        </tr>`;
+        tbody.innerHTML += tr;
+    });
+}
 	</script>
 
 </body>

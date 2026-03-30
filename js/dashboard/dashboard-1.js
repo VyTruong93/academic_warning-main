@@ -390,7 +390,7 @@
 					data: areaData
 					
 				},{
-					name: 'Active Teacher',
+					name: 'Active User',
 					type: 'line',
 					data: lineData
 					
